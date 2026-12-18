@@ -177,6 +177,7 @@
     .branch-item { background: #050505; border: 1px solid var(--border-subtle); padding: 14px; border-radius: var(--radius-sm); }
     .branch-item strong { display: block; font-size: 0.86rem; color: #fff; margin-bottom: 4px; }
     .branch-item span { font-size: 0.76rem; color: var(--text-secondary); }
+    .coming-soon-badge { display: inline-block !important; margin-top: 8px; padding: 3px 10px; border: 1px solid #fff; border-radius: 999px; font-size: 0.68rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff !important; background: rgba(255,255,255,0.1); }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
@@ -409,8 +410,8 @@
           <p style="font-size:0.88rem; color:var(--text-secondary);">Collect oversized body panels, heavy engine blocks, or rare superbike parts directly at checkout.</p>
         </div>
         <div class="branch-cards">
-          <div class="branch-item"><strong>Branch 01 — Lahore Central Hub</strong><span>Montgomery / Badami Bagh Auto Corridor</span></div>
-          <div class="branch-item"><strong>Branch 02 — Islamabad / RWP Hub</strong><span>I-9 Industrial Sector</span></div>
+          <div class="branch-item"><strong>Branch 01 — Lahore Central Hub</strong><span>Montgomery / Badami Bagh Auto Corridor</span><span class="coming-soon-badge">🚧 Coming Soon</span></div>
+          <div class="branch-item"><strong>Branch 02 — Islamabad / RWP Hub</strong><span>I-9 Industrial Sector</span><span class="coming-soon-badge">🚧 Coming Soon</span></div>
         </div>
       </div>
     </section>
@@ -495,15 +496,13 @@
         </div>
         <select id="chk-fulfillment" class="form-control" onchange="toggleBranchSelection(this.value)">
           <option value="Home Delivery">Standard Courier Doorstep Delivery</option>
-          <option value="Branch Pickup — Lahore Central Hub">Branch Pickup — Lahore Central Hub</option>
-          <option value="Branch Pickup — Islamabad/RWP Hub">Branch Pickup — Islamabad / RWP Hub</option>
+          <option value="Branch Pickup — Lahore Central Hub" disabled>Branch Pickup — Lahore Central Hub (Coming Soon)</option>
+          <option value="Branch Pickup — Islamabad/RWP Hub" disabled>Branch Pickup — Islamabad / RWP Hub (Coming Soon)</option>
         </select>
         <div id="chk-address-group"><input type="text" id="chk-address" class="form-control" placeholder="Complete Street Address & City" required /></div>
         <div class="payment-grid">
           <div class="pay-option active" onclick="selectPayment('Credit / Debit Card', this)">💳 Card</div>
           <div class="pay-option" onclick="selectPayment('Cash on Delivery (COD)', this)">💵 Cash on Delivery</div>
-          <div class="pay-option" onclick="selectPayment('JazzCash / EasyPaisa', this)">📱 JazzCash / EasyPaisa</div>
-          <div class="pay-option" onclick="selectPayment('Bank Transfer (IBFT)', this)">🏦 Bank Transfer</div>
         </div>
         <div id="card-details-box" style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px;">
           <input type="text" id="chk-card-num" class="form-control" placeholder="Card Number" maxlength="19" required />
